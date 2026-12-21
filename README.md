@@ -199,3 +199,7 @@ For more details, refer to the [Gemini API docs](https://ai.google.dev/gemini-ap
 - [x] `embeddings`
   - [x] `dimensions`
 - [x] `models`
+
+## Worker subdomain flags (d434 containment)
+
+Wrangler turns `*.workers.dev` and per-version preview URLs back on at every deploy when `workers_dev` / `preview_urls` are missing or true. These configs set both explicitly to match the Cloudflare subdomain sweep (`workers_dev` = recorded state, `preview_urls = false`): `wrangler.toml` [top] -> workers_dev=false. Do not remove the keys; probe through routes or custom domains, not `*.workers.dev`.
